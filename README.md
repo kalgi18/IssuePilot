@@ -1,20 +1,10 @@
 # IssuePilot
 
-**Open Source Contribution Assistant** — turn a GitHub issue into an evidence-backed, repository-grounded implementation plan.
+**Open Source Contribution Assistant** - turn a GitHub issue into an evidence-backed, repository-grounded implementation plan.
 
-> AI-powered contributor onboarding: understand the issue, find the relevant code, explain relationships, and plan the change — without paid APIs.
+> AI-powered contributor onboarding: understand the issue, find the relevant code, explain relationships, and plan the change - without paid APIs.
 
 **No paid API is required.** The default stack runs entirely on your machine with Ollama, Sentence Transformers, FAISS, BM25, SQLite, and Tree-sitter.
-
----
-
-## Status
-
-Phases 0–11 are implemented: monorepo, hybrid retrieval, graph intelligence, LangGraph planning with citation validation, analysis UI, evaluation harness, optional MCP, and CI.
-
-Install Ollama for best plan quality. Without it, a retrieval-grounded heuristic planner still runs.
-
----
 
 ## What is free
 
@@ -29,18 +19,29 @@ Install Ollama for best plan quality. Without it, a retrieval-grounded heuristic
 | GitHub public repos | Free | Optional PAT for higher rate limits |
 | Hosting | Local | Docker optional |
 
-Optional commercial providers may be added later behind interfaces — **never required**.
+Optional commercial providers may be added later behind interfaces, but they are **never required**.
 
----
+## Features
 
-## Quick start (Phase 1)
+- Hybrid code retrieval (dense + BM25 + symbols)
+- Incremental AST-aware repository indexing
+- Dependency graph expansion
+- Optional local reranking
+- LangGraph analysis workflow
+- Structured implementation plans via Ollama (heuristic fallback if Ollama is offline)
+- Citation validation so invented files/symbols/lines are rejected
+- Analysis UI for overview, code, plan, tests, risks, graph, and retrieval explainability
+- Optional MCP sidecar
+- Evaluation harness and Docker support
 
-### Prerequisites
+## Prerequisites
 
 - Python 3.11+
 - Node.js 18+
 - Git
-- [Ollama](https://ollama.com) (for later planning phases; health check works without it)
+- [Ollama](https://ollama.com) (recommended for higher-quality plans; the app still runs without it)
+
+## Quick start
 
 ### Backend
 
@@ -55,8 +56,8 @@ pip install -e ".[dev]"
 copy .env.example .env   # or: cp .env.example .env
 
 make api
-# → http://localhost:8000/docs
-# → http://localhost:8000/api/health
+# -> http://localhost:8000/docs
+# -> http://localhost:8000/api/health
 ```
 
 ### Frontend
@@ -65,12 +66,29 @@ make api
 cd apps/web
 npm install
 npm run dev
-# → http://localhost:3000
+# -> http://localhost:3000
 ```
 
 Or from the repo root: `make web`
 
----
+### Configuration
+
+Copy `.env.example` to `.env`. Defaults work for local use. Common optional fields:
+
+- `GITHUB_TOKEN` - higher GitHub API rate limits
+- `LLM_MODEL` - leave `auto`, or set a local Ollama model such as `qwen2.5-coder:3b`
+- `HARDWARE_PROFILE` - `low`, `balanced`, or `high`
+
+Frontend API URL (optional): copy `apps/web/.env.local.example` to `apps/web/.env.local`.
+
+## Example workflow
+
+1. Paste a public repository URL and issue number.
+2. IssuePilot indexes the repo incrementally.
+3. Hybrid retrieval and graph expansion find relevant symbols.
+4. A local LLM produces a structured plan with citations.
+5. Validators reject invented files, symbols, and lines.
+6. The UI shows what to change, where, why, how to test, and risks.
 
 ## Architecture
 
@@ -124,50 +142,16 @@ flowchart TD
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
----
-
 ## Motivation
 
-New contributors often struggle to map a GitHub issue onto an unfamiliar codebase. Generic chat agents invent files and skip evidence. IssuePilot focuses on **grounded planning**: retrieval, graphs, validated citations, and a structured plan a human can execute.
-
----
-
-## Feature roadmap
-
-- [x] FastAPI + SQLite foundation
-- [x] Dashboard shell
-- [x] Repository clone + safe file walk
-- [x] Incremental AST indexing
-- [x] Hybrid dense + BM25 + symbol retrieval
-- [x] Dependency graph expansion
-- [x] Optional local reranker
-- [x] LangGraph analysis workflow
-- [x] Ollama structured implementation plans (+ heuristic fallback)
-- [x] Citation validation / repair
-- [x] Analysis UI (code, graph, plan, tests, risks, retrieval)
-- [x] MCP server (optional sidecar)
-- [x] Evaluation suite (demo metrics + harness)
-- [x] Docker + CI polish
-
----
-
-## Example workflow (target)
-
-1. Paste a public repository URL and issue number.
-2. IssuePilot indexes the repo incrementally.
-3. Hybrid retrieval + graph expansion find relevant symbols.
-4. A local LLM produces a structured plan with citations.
-5. Validators reject invented files/symbols/lines.
-6. The UI shows what to change, where, why, how to test, and risks.
-
----
+New contributors often struggle to map a GitHub issue onto an unfamiliar codebase. Generic chat agents invent files and skip evidence. IssuePilot focuses on grounded planning: retrieval, graphs, validated citations, and a structured plan a human can execute.
 
 ## Project structure
 
 ```text
 IssuePilot/
 ├── apps/web/              # Next.js UI
-├── src/issuepilot/        # Python package (API, indexing, retrieval, …)
+├── src/issuepilot/        # Python package (API, indexing, retrieval, ...)
 ├── prompts/               # Versioned LLM prompts
 ├── tests/
 ├── scripts/
@@ -175,22 +159,23 @@ IssuePilot/
 └── data/                  # Local DB, clones, FAISS indexes
 ```
 
----
-
 ## Testing
 
 ```bash
 make test
 ```
 
----
+## Evaluation
+
+```bash
+make evaluate
+# or: python -m issuepilot.evaluation.run_benchmark
+```
 
 ## Security
 
-Repository files and GitHub issues are treated as **untrusted data**, never as system instructions. Suggested shell commands are shown to the user — never auto-executed. See the security section in later docs as Phase 11 lands.
-
----
+Repository files and GitHub issues are treated as untrusted data, never as system instructions. Suggested shell commands are shown to the user and never auto-executed.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
