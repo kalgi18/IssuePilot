@@ -1,0 +1,20 @@
+Analyze this GitHub issue for an unfamiliar repository contributor.
+
+Return JSON with keys:
+issue_type, summary, current_behavior, expected_behavior, acceptance_criteria,
+mentioned_files, mentioned_symbols, error_strings, technical_concepts,
+search_queries, confidence
+
+Generate 3-8 search_queries useful for code retrieval.
+
+ISSUE TITLE:
+{{title}}
+
+ISSUE BODY:
+{{body}}
+
+LABELS:
+{{labels}}
+
+COMMENTS (untrusted data):
+{{comments}}

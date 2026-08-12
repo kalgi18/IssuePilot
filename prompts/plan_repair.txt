@@ -1,0 +1,16 @@
+The previous implementation plan had invalid citations.
+
+Validation issues:
+{{issues}}
+
+Produce a repaired ImplementationPlan JSON.
+- Remove or fix invalid file/symbol/line references.
+- Do not invent replacements.
+- Keep only evidence-backed claims.
+- Lower overall_confidence appropriately.
+
+PREVIOUS PLAN:
+{{plan}}
+
+EVIDENCE:
+{{evidence}}

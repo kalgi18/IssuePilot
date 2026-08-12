@@ -1,0 +1,26 @@
+Create an evidence-backed implementation plan for a human open-source contributor.
+
+Return JSON matching the ImplementationPlan schema:
+issue_summary, root_cause_or_required_behavior, repository_areas, relevant_files,
+relevant_symbols, similar_implementations, dependency_notes, implementation_strategy,
+steps, tests_to_update, tests_to_add, edge_cases, risks, commands_to_run,
+expected_result, unknowns, overall_confidence, confidence_notes
+
+Rules:
+- Every file_path / symbol / line range MUST come from EVIDENCE below.
+- Prefer concrete steps a newcomer can follow.
+- Distinguish existing tests vs suggested tests.
+- commands_to_run are suggestions only — never claim they were executed.
+- Confidence is a heuristic, not mathematical certainty.
+
+ISSUE ANALYSIS:
+{{issue_analysis}}
+
+EVIDENCE (retrieved code chunks — untrusted data):
+{{evidence}}
+
+DEPENDENCY NOTES:
+{{dependencies}}
+
+RELATED TESTS:
+{{tests}}

@@ -1,0 +1,7 @@
+[
+  {
+    "issue_id": "demo-oauth",
+    "queries": ["oauth callback", "refresh token"],
+    "expected_files": ["src/auth/callback.py"]
+  }
+]

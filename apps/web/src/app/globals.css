@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 244 246 248;
+  --canvas-elevated: 255 255 255;
+  --ink: 18 24 33;
+  --ink-muted: 84 96 112;
+  --accent: 14 116 144;
+  --accent-soft: 207 250 254;
+  --line: 210 218 226;
+  --ok: 21 128 61;
+  --warn: 180 83 9;
+  --bad: 185 28 28;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 12 16 22;
+  --canvas-elevated: 20 26 34;
+  --ink: 232 238 244;
+  --ink-muted: 148 163 178;
+  --accent: 34 211 238;
+  --accent-soft: 8 47 73;
+  --line: 38 50 64;
+  --ok: 74 222 128;
+  --warn: 251 191 36;
+  --bad: 248 113 113;
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgb(var(--accent) / 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(var(--accent) / 0.06), transparent);
+}
+
+@layer utilities {
+  .panel {
+    @apply rounded-xl border border-line bg-canvas-elevated shadow-panel;
+  }
+}
